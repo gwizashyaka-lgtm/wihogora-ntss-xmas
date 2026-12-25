@@ -6,7 +6,6 @@
 <title>Never Again Wihogora NTSS — Merry Christmas 2026</title>
 <style>
   :root {
-    --bg: #07130f;
     --bg-grad: radial-gradient(circle at 20% 20%, #103326 0%, #07130f 55%, #040a08 100%);
     --glass: rgba(255, 255, 255, 0.08);
     --glass-border: rgba(255, 255, 255, 0.18);
@@ -36,157 +35,94 @@
   #snowCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
 
   .taskbar {
-    position: sticky;
-    top: 16px;
-    z-index: 50;
-    max-width: 960px;
-    margin: 16px auto 0;
-    padding: 10px 18px;
-    border-radius: 999px;
-    background: var(--glass);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    position: sticky; top: 16px; z-index: 50; max-width: 960px; margin: 16px auto 0;
+    padding: 10px 18px; border-radius: 999px; background: var(--glass);
+    backdrop-filter: blur(18px); border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
   .brand { font-weight: 800; font-size: 0.98rem; color: var(--accent); white-space: nowrap; }
   .nav-items { display: flex; gap: 8px; }
   .nav-btn {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid transparent;
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: all 0.25s ease;
+    background: transparent; color: var(--text); border: 1px solid transparent;
+    padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
   }
-  .nav-btn:hover, .nav-btn.active {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: var(--glass-border);
-    color: var(--accent);
-  }
-  .controls { display: flex; gap: 6px; align-items: center; }
+  .nav-btn.active, .nav-btn:hover { background: rgba(255,255,255,0.14); border-color: var(--glass-border); color: var(--accent); }
+  .controls { display: flex; gap: 6px; }
   select.ctrl {
-    background: rgba(0, 0, 0, 0.35);
-    color: var(--text);
-    border: 1px solid var(--glass-border);
-    border-radius: 999px;
-    padding: 6px 10px;
-    font-size: 0.8rem;
-    cursor: pointer;
+    background: rgba(0,0,0,0.35); color: var(--text); border: 1px solid var(--glass-border);
+    border-radius: 999px; padding: 6px 10px; font-size: 0.8rem;
   }
 
   main { position: relative; z-index: 1; max-width: 1120px; margin: 24px auto 48px; padding: 0 18px; }
-  section.page { display: none; animation: fadeIn 0.4s ease; }
+  section.page { display: none; animation: fadeIn 0.35s ease; }
   section.page.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
   .glass-card {
-    background: var(--glass);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid var(--glass-border);
-    border-radius: 24px;
-    padding: 26px;
-    box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+    background: var(--glass); backdrop-filter: blur(18px); border: 1px solid var(--glass-border);
+    border-radius: 24px; padding: 26px; box-shadow: 0 16px 40px rgba(0,0,0,0.3);
   }
-
-  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: center; }
+  .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 24px; align-items: start; }
   .badge {
     display: inline-block; padding: 6px 14px; border-radius: 999px;
-    background: rgba(234, 179, 8, 0.16); border: 1px solid rgba(234, 179, 8, 0.4);
+    background: rgba(234,179,8,0.16); border: 1px solid rgba(234,179,8,0.4);
     color: var(--accent); font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;
   }
-  h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 14px; }
+  h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.14; margin-bottom: 14px; }
   .highlight { color: var(--accent); }
-  p.lead { color: var(--muted); font-size: 1.05rem; line-height: 1.65; margin-bottom: 18px; }
+  p.lead { color: var(--muted); font-size: 1.02rem; line-height: 1.65; margin-bottom: 16px; }
   .location-pill {
     display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
-    border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border);
-    font-size: 0.88rem; color: #e2e8f0;
+    border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); font-size: 0.88rem;
   }
 
-  .tree-stage { position: relative; display: flex; flex-direction: column; align-items: center; }
-  #treeCanvas { width: 100%; max-width: 480px; height: 490px; border-radius: 22px; cursor: pointer; }
-  .tree-caption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); text-align: center; }
-  .sync-pill {
-    margin-top: 8px; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
-    background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.35); color: #86efac;
-  }
+  .tree-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  #treeCanvas { width: 100%; max-width: 480px; height: 500px; border-radius: 22px; cursor: pointer; background: radial-gradient(circle at 50% 45%, rgba(250,204,21,0.08), rgba(0,0,0,0.35)); }
+  .tree-caption { font-size: 0.84rem; color: var(--muted); text-align: center; }
+  .sync-pill { font-size: 0.78rem; padding: 4px 12px; border-radius: 999px; background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.35); color: #86efac; }
 
-  .gallery-wrap { margin-top: 28px; overflow: hidden; border-radius: 20px; padding: 18px; }
-  .gallery-title { font-size: 1.1rem; margin-bottom: 12px; color: var(--accent); }
-  .marquee-track { display: flex; gap: 16px; width: max-content; animation: slideLeft 28s linear infinite; }
-  .marquee-track:hover { animation-play-state: paused; }
-  @keyframes slideLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-  .slide-item {
-    width: 220px; height: 150px; border-radius: 14px; overflow: hidden;
-    border: 1px solid var(--glass-border); background: rgba(0,0,0,0.35); position: relative; flex-shrink: 0;
-  }
-  .slide-item img { width: 100%; height: 100%; object-fit: cover; }
-  .slide-label {
-    position: absolute; bottom: 0; left: 0; right: 0; padding: 6px 10px;
-    background: linear-gradient(transparent, rgba(0,0,0,0.82)); font-size: 0.78rem;
-  }
-
-  .studio-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; align-items: start; }
-  .field { margin-bottom: 14px; }
-  .field label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
-  .field input {
-    width: 100%; padding: 10px 14px; border-radius: 12px;
-    background: rgba(0,0,0,0.32); border: 1px solid var(--glass-border); color: var(--text);
+  .add-tree-box { width: 100%; max-width: 480px; margin-top: 10px; padding: 14px; border-radius: 16px; background: rgba(0,0,0,0.28); border: 1px solid var(--glass-border); }
+  .add-tree-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+  .add-tree-row input, .field input {
+    width: 100%; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,0.35);
+    border: 1px solid var(--glass-border); color: var(--text); font-size: 0.88rem;
   }
   .btn-primary {
-    width: 100%; padding: 12px 18px; border: none; border-radius: 12px;
-    background: linear-gradient(135deg, var(--accent), #ca8a04); color: #0b1015;
-    font-weight: 800; cursor: pointer; font-size: 0.95rem;
+    padding: 10px 16px; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #ca8a04); color: #0b1015; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
+
+  .gallery-wrap { margin-top: 24px; overflow: hidden; border-radius: 20px; padding: 18px; }
+  .marquee-track { display: flex; gap: 16px; width: max-content; animation: slideLeft 28s linear infinite; }
+  @keyframes slideLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .slide-item { width: 220px; height: 150px; border-radius: 14px; overflow: hidden; border: 1px solid var(--glass-border); position: relative; flex-shrink: 0; }
+  .slide-item img { width: 100%; height: 100%; object-fit: cover; }
+  .slide-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 6px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.82)); font-size: 0.78rem; }
+
+  .studio-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
   #flyerCanvas { width: 100%; max-width: 460px; border-radius: 18px; border: 1px solid var(--glass-border); display: block; margin: 0 auto; }
 
-  .ig-chat { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; height: 540px; padding: 0; overflow: hidden; }
-  .ig-header { padding: 14px 20px; border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.22); }
-  .ig-avatar {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-    display: grid; place-items: center; font-weight: 800; font-size: 0.9rem;
-  }
+  .ig-chat { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; height: 540px; padding: 0; overflow: hidden; }
+  .ig-header { padding: 14px 20px; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.22); }
   .ig-messages { flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-  .msg { max-width: 78%; padding: 11px 15px; border-radius: 18px; font-size: 0.92rem; line-height: 1.45; }
-  .msg.bot { align-self: flex-start; background: rgba(255,255,255,0.12); border: 1px solid var(--glass-border); border-bottom-left-radius: 4px; }
-  .msg.user { align-self: flex-end; background: linear-gradient(135deg, #2563eb, #7c3aed); border-bottom-right-radius: 4px; }
+  .msg { max-width: 80%; padding: 11px 15px; border-radius: 18px; font-size: 0.92rem; line-height: 1.48; white-space: pre-wrap; }
+  .msg.bot { align-self: flex-start; background: rgba(255,255,255,0.12); border: 1px solid var(--glass-border); }
+  .msg.user { align-self: flex-end; background: linear-gradient(135deg, #2563eb, #7c3aed); }
   .ig-input { display: flex; gap: 10px; padding: 14px 16px; border-top: 1px solid var(--glass-border); background: rgba(0,0,0,0.22); }
-  .ig-input input {
-    flex: 1; padding: 11px 16px; border-radius: 999px;
-    background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); color: var(--text); outline: none;
-  }
+  .ig-input input { flex: 1; padding: 11px 16px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); color: var(--text); outline: none; }
   .ig-input button { padding: 0 20px; border-radius: 999px; border: none; background: var(--accent); color: #0b1015; font-weight: 700; cursor: pointer; }
 
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(8px);
-    display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px;
-  }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
   .modal-backdrop.open { display: flex; }
   .modal-card { width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto; }
-  .attendee-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-  .attendee-row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border);
-    font-size: 0.9rem;
-  }
-  .btn-sm { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.1); color: var(--text); cursor: pointer; font-size: 0.8rem; }
-
-  table.feat-table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 0.88rem; }
-  table.feat-table th, table.feat-table td { padding: 10px 12px; border-bottom: 1px solid var(--glass-border); text-align: left; }
-  table.feat-table th { color: var(--accent); }
+  .attendee-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,0.06); margin-top: 8px; }
+  .btn-sm { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.1); color: var(--text); cursor: pointer; }
 
   @media (max-width: 820px) {
-    .hero-grid, .studio-grid { grid-template-columns: 1fr; }
+    .hero-grid, .studio-grid, .add-tree-row { grid-template-columns: 1fr; }
     .taskbar { flex-wrap: wrap; justify-content: center; border-radius: 22px; }
   }
 </style>
@@ -197,9 +133,9 @@
 <header class="taskbar">
   <div class="brand">🎄 Wihogora NTSS</div>
   <nav class="nav-items">
-    <button class="nav-btn active" onclick="showPage('home', this)" data-i18n="navHome">Home</button>
-    <button class="nav-btn" onclick="showPage('flyer', this)" data-i18n="navFlyer">Flyer Studio</button>
-    <button class="nav-btn" onclick="showPage('chat', this)" data-i18n="navChat">Ask AI</button>
+    <button class="nav-btn active" onclick="showPage('home', this)">Home</button>
+    <button class="nav-btn" onclick="showPage('flyer', this)">Flyer Studio</button>
+    <button class="nav-btn" onclick="showPage('chat', this)">Ask AI</button>
   </nav>
   <div class="controls">
     <select class="ctrl" id="langSelect" onchange="changeLang(this.value)">
@@ -220,25 +156,32 @@
   <section id="page-home" class="page active">
     <div class="glass-card hero-grid">
       <div>
-        <span class="badge" data-i18n="badge">✨ Merry Christmas 2026</span>
-        <h1 data-i18n="heroTitle">Welcome to <span class="highlight">Never Again Wihogora NTSS</span></h1>
-        <p class="lead" data-i18n="heroDesc">
-          Wishing our entire peace-building family, friends, and students a heartfelt Merry Christmas filled with peace, unity, and bright hope. Click any name on the tree to send a WhatsApp Christmas greeting!
+        <span class="badge">✨ Merry Christmas 2026</span>
+        <h1>Welcome to <span class="highlight">Never Again Wihogora NTSS</span></h1>
+        <p class="lead">
+          Wishing our peace-building family, friends, and students a Merry Christmas filled with unity and hope. Add your name to the tree below or click any ornament tag to send a WhatsApp greeting.
         </p>
-        <div class="location-pill">
-          📍 <span data-i18n="locText">Nyanza Technical Secondary School (Nyanza TSS) • JQW8+5V8, RN1</span>
-        </div>
+        <div class="location-pill">📍 Nyanza Technical Secondary School (Nyanza TSS) • JQW8+5V8, RN1</div>
       </div>
 
       <div class="tree-stage">
-        <canvas id="treeCanvas" width="480" height="490"></canvas>
-        <div class="tree-caption" id="treeCaption">Connecting to Firebase Realtime Database...</div>
+        <canvas id="treeCanvas" width="480" height="500"></canvas>
+        <div class="tree-caption" id="treeCaption">Loading tree ornaments...</div>
         <div class="sync-pill" id="syncStatus">Firebase: Connecting...</div>
+
+        <form class="add-tree-box" onsubmit="submitTreeName(event)">
+          <div style="font-size:0.85rem; font-weight:700; color:var(--accent); margin-bottom:8px;">🎄 Add Your Name to the Tree</div>
+          <div class="add-tree-row">
+            <input type="text" id="treeNameInput" placeholder="First name (e.g. Gwiza)" required />
+            <input type="tel" id="treePhoneInput" placeholder="WhatsApp (25078...)" />
+            <button class="btn-primary" type="submit">Hang Name</button>
+          </div>
+        </form>
       </div>
     </div>
 
     <div class="glass-card gallery-wrap">
-      <div class="gallery-title" data-i18n="galleryTitle">🎄 Live Christmas Memories</div>
+      <div style="font-size:1.1rem; margin-bottom:12px; color:var(--accent);">🎄 Live Christmas Memories</div>
       <div class="marquee-track" id="galleryTrack"></div>
     </div>
   </section>
@@ -246,75 +189,60 @@
   <section id="page-flyer" class="page">
     <div class="glass-card studio-grid">
       <div>
-        <h2 style="margin-bottom:8px; color:var(--accent);" data-i18n="flyerTitle">Christmas Flyer Studio</h2>
-        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:18px;" data-i18n="flyerDesc">
-          Upload any photo to generate a customized Merry Christmas flyer with automatic style & wish variations. Your flyer syncs live to the sliding gallery.
-        </p>
-        <div class="field">
-          <label data-i18n="lblPhoto">Upload Photo</label>
-          <input type="file" id="flyerUpload" accept="image/*" />
-        </div>
-        <div class="field">
-          <label data-i18n="lblName">Your First Name</label>
-          <input type="text" id="flyerName" placeholder="e.g. Gwiza" />
-        </div>
-        <button class="btn-primary" onclick="generateFlyer()" data-i18n="btnGen">Generate & Sync to Gallery</button>
-        <button class="nav-btn" style="width:100%; margin-top:10px; border-color:var(--glass-border);" onclick="downloadFlyer()" data-i18n="btnDown">Download Flyer</button>
+        <h2 style="margin-bottom:8px; color:var(--accent);">Christmas Flyer Studio</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px;">Upload a photo, add your first name, and sync to the live gallery.</p>
+        <div class="field"><label>Upload Photo</label><input type="file" id="flyerUpload" accept="image/*" /></div>
+        <div class="field"><label>Your First Name</label><input type="text" id="flyerName" placeholder="e.g. Gwiza" /></div>
+        <button class="btn-primary" style="width:100%;" onclick="generateFlyer()">Generate & Sync to Gallery</button>
+        <button class="nav-btn" style="width:100%; margin-top:10px; border-color:var(--glass-border);" onclick="downloadFlyer()">Download Flyer</button>
       </div>
-      <div>
-        <canvas id="flyerCanvas" width="600" height="750"></canvas>
-      </div>
+      <div><canvas id="flyerCanvas" width="600" height="750"></canvas></div>
     </div>
   </section>
 
   <section id="page-chat" class="page">
     <div class="glass-card ig-chat">
       <div class="ig-header">
-        <div class="ig-avatar">WN</div>
         <div>
           <div style="font-weight:700;">wihogora_nts AI</div>
-          <div style="font-size:0.78rem; color:#4ade80;">● Online • Nyanza TSS</div>
+          <div style="font-size:0.78rem; color:#4ade80;">● Connected AI • Type "gwerogrt" for Admin</div>
         </div>
+        <button class="btn-sm" onclick="openAiSettings()">AI Endpoint</button>
       </div>
       <div class="ig-messages" id="chatMessages">
-        <div class="msg bot">Merry Christmas! Ask me anything about Never Again Wihogora NTSS at Nyanza TSS, or how to create your Christmas flyer.</div>
+        <div class="msg bot">Merry Christmas! Ask me anything—general questions, peacebuilding, tech, or Nyanza TSS.</div>
       </div>
       <div class="ig-input">
-        <input type="text" id="chatInput" placeholder="Message wihogora_nts..." onkeydown="if(event.key==='Enter') sendChat()" />
-        <button onclick="sendChat()" data-i18n="btnSend">Send</button>
+        <input type="text" id="chatInput" placeholder="Ask anything..." onkeydown="if(event.key==='Enter') sendChat()" />
+        <button onclick="sendChat()">Send</button>
       </div>
-    </div>
-
-    <div class="glass-card" style="margin-top:24px;">
-      <table class="feat-table">
-        <thead><tr><th>Feature</th><th>Advantage</th></tr></thead>
-        <tbody>
-          <tr><td>Firebase Realtime Database</td><td>Live cloud sync for attendee names and Christmas flyers across all users</td></tr>
-          <tr><td>Manual Admin Roster (`gwerogrt`)</td><td>Add or remove first names & WhatsApp numbers in real time</td></tr>
-          <tr><td>Click-to-WhatsApp Tree Names</td><td>Tap any name on the 3D tree to send a Merry Christmas WhatsApp message</td></tr>
-        </tbody>
-      </table>
     </div>
   </section>
 </main>
 
-<!-- ADMIN PORTAL MODAL -->
+<!-- ADMIN PORTAL -->
 <div class="modal-backdrop" id="adminModal">
   <div class="glass-card modal-card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <h2 style="color:var(--accent); font-size:1.25rem;">🔐 Admin Portal — Live Tree Roster</h2>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 style="color:var(--accent); font-size:1.2rem;">🔐 Admin Portal — Manage Tree Names</h2>
       <button class="btn-sm" onclick="closeAdmin()">Close</button>
     </div>
-    <div class="field">
-      <label>First Name Only</label>
-      <input type="text" id="adminName" placeholder="e.g. Gwiza" />
+    <div id="attendeeList"></div>
+  </div>
+</div>
+
+<!-- AI ENDPOINT MODAL -->
+<div class="modal-backdrop" id="aiModal">
+  <div class="glass-card modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 style="color:var(--accent); font-size:1.2rem;">🤖 Connect Real AI Endpoint</h2>
+      <button class="btn-sm" onclick="closeAiSettings()">Close</button>
     </div>
-    <div class="field">
-      <label>WhatsApp Number (international format, e.g. 250788000000)</label>
-      <input type="text" id="adminPhone" placeholder="250788000000" />
-    </div>
-    <button class="btn-primary" onclick="addAttendee()">Add Name to Firebase Tree</button>
-    <div class="attendee-list" id="attendeeList"></div>
+    <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+      Paste your backend AI proxy URL (expects <code>{ "message": "..." }</code> and returns <code>{ "reply": "..." }</code>), saved locally in this browser.
+    </p>
+    <div class="field"><label>AI Proxy URL</label><input type="url" id="aiUrlInput" placeholder="https://your-function-url/chat" /></div>
+    <button class="btn-primary" style="width:100%;" onclick="saveAiSettings()">Save AI Endpoint</button>
   </div>
 </div>
 
@@ -332,293 +260,337 @@
     appId: "1:857010588114:web:60c7d16119ea4db82da00b"
   };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
-  const attendeesRef = ref(db, 'attendees');
-  const galleryRef = ref(db, 'gallery');
+  const LOCAL_NAMES_KEY = "wihogora_local_tree_names_v1";
+  const AI_URL_KEY = "wihogora_ai_proxy_url_v1";
+  const syncEl = document.getElementById("syncStatus");
 
-  const syncEl = document.getElementById('syncStatus');
-
-  let attendees = [];
+  let db = null, attendeesRef = null, galleryRef = null;
+  let attendees = JSON.parse(localStorage.getItem(LOCAL_NAMES_KEY) || "[]");
   let galleryItems = [];
-  let projectedNames = [];
+  let hitBoxes = [];
+  let chatHistory = [];
 
-  onValue(attendeesRef, (snapshot) => {
-    const val = snapshot.val() || {};
-    attendees = Object.entries(val).map(([id, data]) => ({ id, ...data }));
-    rebuildTreeNames();
-    renderAdminList();
+  try {
+    const app = initializeApp(firebaseConfig);
+    db = getDatabase(app);
+    attendeesRef = ref(db, "attendees");
+    galleryRef = ref(db, "gallery");
+
+    onValue(attendeesRef, (snap) => {
+      const val = snap.val();
+      if (val) {
+        attendees = Object.entries(val).map(([id, d]) => ({ id, ...d }));
+        localStorage.setItem(LOCAL_NAMES_KEY, JSON.stringify(attendees));
+      }
+      renderAdminList();
+      updateCaption();
+      syncEl.textContent = "Firebase: Live Connected";
+    }, () => {
+      syncEl.textContent = "Local Fallback (Check RTDB Rules)";
+      updateCaption();
+    });
+
+    onValue(galleryRef, (snap) => {
+      const val = snap.val() || {};
+      galleryItems = Object.entries(val).map(([id, d]) => ({ id, ...d })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderGallery();
+    });
+  } catch {
+    syncEl.textContent = "Local Fallback Mode";
     updateCaption();
-    syncEl.textContent = "Firebase: Live Connected";
-  }, (err) => {
-    syncEl.textContent = "Firebase: Check databaseURL / Rules";
-    console.error("Firebase attendees error:", err);
-  });
-
-  onValue(galleryRef, (snapshot) => {
-    const val = snapshot.val() || {};
-    galleryItems = Object.entries(val)
-      .map(([id, data]) => ({ id, ...data }))
-      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    renderGallery();
-  }, (err) => {
-    console.error("Firebase gallery error:", err);
-  });
+  }
 
   function updateCaption() {
-    const cap = document.getElementById('treeCaption');
-    cap.textContent = attendees.length
-      ? `${attendees.length} member(s) on tree • Click a name to send WhatsApp Christmas wish`
-      : 'Empty Tree Roster • Type "gwerogrt" in Ask AI to open Admin Portal';
+    document.getElementById("treeCaption").textContent = attendees.length
+      ? `${attendees.length} name(s) hanging on the tree • Click an ornament tag for WhatsApp`
+      : "No names yet • Use the form below to hang your first name";
   }
 
-  const I18N = {
-    en: { navHome: "Home", navFlyer: "Flyer Studio", navChat: "Ask AI", badge: "✨ Merry Christmas 2026", heroTitle: 'Welcome to <span class="highlight">Never Again Wihogora NTSS</span>', heroDesc: "Wishing our entire peace-building family, friends, and students a heartfelt Merry Christmas filled with peace, unity, and bright hope. Click any name on the tree to send a WhatsApp Christmas greeting!", locText: "Nyanza Technical Secondary School (Nyanza TSS) • JQW8+5V8, RN1", galleryTitle: "🎄 Live Christmas Memories", flyerTitle: "Christmas Flyer Studio", flyerDesc: "Upload any photo to generate a customized Merry Christmas flyer with automatic style & wish variations. Your flyer syncs live to the sliding gallery.", lblPhoto: "Upload Photo", lblName: "Your First Name", btnGen: "Generate & Sync to Gallery", btnDown: "Download Flyer", btnSend: "Send" },
-    rw: { navHome: "Ahabanza", navFlyer: "Ifoto ya Noheli", navChat: "Baza AI", badge: "✨ Noheli Nziza 2026", heroTitle: 'Murakaza neza kuri <span class="highlight">Never Again Wihogora NTSS</span>', heroDesc: "Twifurije umuryango wacu wose w'amahoro Noheli Nziza. Kanda izina ku giti cyizenguruka wohereze ubutumwa bwa Noheli kuri WhatsApp!", locText: "Nyanza Technical Secondary School (Nyanza TSS) • JQW8+5V8, RN1", galleryTitle: "🎄 Amafoto ya Noheli yashyizweho", flyerTitle: "Studio y'Ifoto ya Noheli", flyerDesc: "Shyiraho ifoto yawe uhite ubona ikarita ya Noheli ihinduka mu buryo bwiza.", lblPhoto: "Hitamo Ifoto", lblName: "Izina ryawe rimwe", btnGen: "Kora Ifoto uyishyire hasi", btnDown: "Bika Ifoto", btnSend: "Ohereza" },
-    fr: { navHome: "Accueil", navFlyer: "Studio Flyer", navChat: "Demander IA", badge: "✨ Joyeux Noël 2026", heroTitle: 'Bienvenue à <span class="highlight">Never Again Wihogora NTSS</span>', heroDesc: "Joyeux Noël à toute notre famille. Cliquez sur un prénom sur le sapin pour envoyer un vœu sur WhatsApp !", locText: "Nyanza Technical Secondary School (Nyanza TSS) • JQW8+5V8, RN1", galleryTitle: "🎄 Souvenirs de Noël partagés", flyerTitle: "Studio Flyer de Noël", flyerDesc: "Téléchargez une photo pour générer un flyer Joyeux Noël.", lblPhoto: "Importer une photo", lblName: "Votre prénom", btnGen: "Générer et Synchroniser", btnDown: "Télécharger", btnSend: "Envoyer" },
-    es: { navHome: "Inicio", navFlyer: "Estudio Flyer", navChat: "Preguntar IA", badge: "✨ Feliz Navidad 2026", heroTitle: 'Bienvenidos a <span class="highlight">Never Again Wihogora NTSS</span>', heroDesc: "¡Feliz Navidad! Haz clic en un nombre del árbol para enviar un saludo por WhatsApp.", locText: "Nyanza Technical Secondary School (Nyanza TSS) • JQW8+5V8, RN1", galleryTitle: "🎄 Recuerdos de Navidad subidos", flyerTitle: "Estudio de Flyers Navideños", flyerDesc: "Sube una foto para crear un flyer de Feliz Navidad.", lblPhoto: "Subir Foto", lblName: "Tu primer nombre", btnGen: "Generar y Sincronizar", btnDown: "Descargar", btnSend: "Enviar" }
+  window.submitTreeName = async (e) => {
+    e.preventDefault();
+    const raw = document.getElementById("treeNameInput").value.trim();
+    const name = raw.split(/\s+/)[0];
+    const phone = document.getElementById("treePhoneInput").value.trim();
+    if (!name) return;
+    const item = { id: "local_" + Date.now(), name, phone, addedAt: Date.now() };
+    attendees = [...attendees.filter(a => a.name.toLowerCase() !== name.toLowerCase()), item];
+    localStorage.setItem(LOCAL_NAMES_KEY, JSON.stringify(attendees));
+    renderAdminList();
+    updateCaption();
+    if (attendeesRef) {
+      try { await push(attendeesRef, { name, phone, addedAt: Date.now() }); } catch {}
+    }
+    document.getElementById("treeNameInput").value = "";
+    document.getElementById("treePhoneInput").value = "";
   };
 
-  window.changeLang = (lang) => {
-    const dict = I18N[lang] || I18N.en;
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.innerHTML = dict[key];
-    });
+  window.removeAttendee = async (id) => {
+    attendees = attendees.filter(a => a.id !== id);
+    localStorage.setItem(LOCAL_NAMES_KEY, JSON.stringify(attendees));
+    renderAdminList();
+    updateCaption();
+    if (db && !String(id).startsWith("local_")) {
+      try { await remove(ref(db, `attendees/${id}`)); } catch {}
+    }
   };
-  window.changeTheme = (t) => { document.body.className = t === 'emerald' ? '' : `theme-${t}`; };
+
+  function renderAdminList() {
+    const el = document.getElementById("attendeeList");
+    el.innerHTML = attendees.length
+      ? attendees.map(a => `<div class="attendee-row"><span><strong>${a.name}</strong> ${a.phone ? "• " + a.phone : ""}</span><button class="btn-sm" onclick="removeAttendee('${a.id}')">Remove</button></div>`).join("")
+      : "<div style='color:var(--muted)'>No names yet.</div>";
+  }
+
+  window.openAdmin = () => { renderAdminList(); document.getElementById("adminModal").classList.add("open"); };
+  window.closeAdmin = () => document.getElementById("adminModal").classList.remove("open");
+  window.openAiSettings = () => {
+    document.getElementById("aiUrlInput").value = localStorage.getItem(AI_URL_KEY) || "";
+    document.getElementById("aiModal").classList.add("open");
+  };
+  window.closeAiSettings = () => document.getElementById("aiModal").classList.remove("open");
+  window.saveAiSettings = () => {
+    localStorage.setItem(AI_URL_KEY, document.getElementById("aiUrlInput").value.trim());
+    closeAiSettings();
+  };
+
+  window.changeTheme = (t) => { document.body.className = t === "emerald" ? "" : `theme-${t}`; };
+  window.changeLang = () => {};
   window.showPage = (id, btn) => {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(`page-${id}`).classList.add('active');
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(`page-${id}`).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
   };
 
-  const snowCanvas = document.getElementById('snowCanvas');
-  const sCtx = snowCanvas.getContext('2d');
+  // Snow
+  const snowCanvas = document.getElementById("snowCanvas");
+  const sCtx = snowCanvas.getContext("2d");
   let flakes = [];
-  function resizeSnow() {
-    snowCanvas.width = window.innerWidth; snowCanvas.height = window.innerHeight;
-    flakes = Array.from({ length: 65 }, () => ({ x: Math.random() * snowCanvas.width, y: Math.random() * snowCanvas.height, r: Math.random() * 2.5 + 0.8, s: Math.random() * 0.9 + 0.35 }));
-  }
-  resizeSnow();
-  window.addEventListener('resize', resizeSnow);
+  const resizeSnow = () => {
+    snowCanvas.width = innerWidth; snowCanvas.height = innerHeight;
+    flakes = Array.from({ length: 60 }, () => ({ x: Math.random() * snowCanvas.width, y: Math.random() * snowCanvas.height, r: Math.random() * 2.2 + 0.7, s: Math.random() * 0.8 + 0.3 }));
+  };
+  resizeSnow(); addEventListener("resize", resizeSnow);
   (function drawSnow() {
     sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
     sCtx.fillStyle = "rgba(255,255,255,0.65)";
-    flakes.forEach(f => {
-      sCtx.beginPath(); sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); sCtx.fill();
-      f.y += f.s; if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
-    });
+    for (const f of flakes) { sCtx.beginPath(); sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); sCtx.fill(); f.y += f.s; if (f.y > snowCanvas.height) f.y = -5; }
     requestAnimationFrame(drawSnow);
   })();
 
-  const treeCanvas = document.getElementById('treeCanvas');
-  const tCtx = treeCanvas.getContext('2d');
-  let angle = 0;
-  const basePoints = [];
-  const namePoints = [];
+  // Realistic Decorated Christmas Tree (static structure, gentle ornament sway + twinkling lights)
+  const treeCanvas = document.getElementById("treeCanvas");
+  const tCtx = treeCanvas.getContext("2d");
+  const ornamentColors = ["#ef4444", "#eab308", "#38bdf8", "#f472b6", "#f97316"];
+  const slots = [
+    [240, 145], [202, 192], [278, 195], [174, 246], [240, 238], [306, 248],
+    [146, 308], [210, 302], [274, 306], [334, 310], [125, 372], [192, 368],
+    [286, 366], [352, 374]
+  ];
 
-  for (let i = 0; i < 26; i++) {
-    const t = i / 25, y = -165 + t * 330, maxR = 14 + t * 145;
-    const count = Math.floor(14 + t * 34);
-    for (let j = 0; j < count; j++) {
-      const a = (j / count) * Math.PI * 2 + (i * 0.35), r = maxR * (0.78 + Math.random() * 0.28);
-      basePoints.push({ type: 'pine', x: Math.cos(a) * r, y, z: Math.sin(a) * r, size: 6 + (1 - t) * 2 + Math.random() * 5, color: `rgb(${12 + Math.floor(Math.random()*16)}, ${65 + Math.floor(t*20 + Math.random()*35)}, ${28 + Math.floor(Math.random()*20)})` });
+  function drawStar(cx, cy, spikes, outerR, innerR) {
+    tCtx.save();
+    tCtx.translate(cx, cy);
+    tCtx.shadowColor = "rgba(250, 204, 21, 0.9)";
+    tCtx.shadowBlur = 18;
+    tCtx.fillStyle = "#fde047";
+    tCtx.beginPath();
+    for (let i = 0; i < spikes * 2; i++) {
+      const r = i % 2 === 0 ? outerR : innerR;
+      const a = (i * Math.PI) / spikes - Math.PI / 2;
+      i === 0 ? tCtx.moveTo(Math.cos(a) * r, Math.sin(a) * r) : tCtx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
     }
-  }
-  const lightColors = ['#fef08a', '#fbbf24', '#f87171', '#60a5fa', '#ffffff'];
-  for (let i = 0; i < 95; i++) {
-    const t = 0.06 + Math.random() * 0.9, y = -160 + t * 320, r = (12 + t * 148) * 1.02, a = i * 2.39996;
-    basePoints.push({ type: i % 4 === 0 ? 'bauble' : 'light', x: Math.cos(a) * r, y, z: Math.sin(a) * r, phase: Math.random() * Math.PI * 2, color: lightColors[i % lightColors.length] });
+    tCtx.closePath();
+    tCtx.fill();
+    tCtx.restore();
   }
 
-  function rebuildTreeNames() {
-    namePoints.length = 0;
-    attendees.forEach((person, idx) => {
-      const total = Math.max(attendees.length, 1);
-      const t = 0.16 + (idx / total) * 0.76;
-      const y = -150 + t * 295;
-      const r = (22 + t * 148) * 1.08;
-      const a = idx * 2.15;
-      namePoints.push({ type: 'name', person, x: Math.cos(a) * r, y, z: Math.sin(a) * r });
-    });
-  }
+  (function renderTree() {
+    const t = performance.now() * 0.002;
+    tCtx.clearRect(0, 0, treeCanvas.width, treeCanvas.height);
 
-  (function drawTree() {
-    const w = treeCanvas.width, h = treeCanvas.height, cx = w / 2, cy = h / 2 + 12;
-    tCtx.clearRect(0, 0, w, h);
+    // Tree skirt
+    tCtx.fillStyle = "#7f1d1d";
+    tCtx.beginPath(); tCtx.ellipse(240, 456, 118, 22, 0, 0, Math.PI * 2); tCtx.fill();
+    tCtx.strokeStyle = "#facc15"; tCtx.lineWidth = 3; tCtx.stroke();
 
-    const trunkGrad = tCtx.createLinearGradient(cx - 22, 0, cx + 22, 0);
-    trunkGrad.addColorStop(0, '#2e180c'); trunkGrad.addColorStop(0.5, '#5b3419'); trunkGrad.addColorStop(1, '#241108');
-    tCtx.fillStyle = trunkGrad; tCtx.fillRect(cx - 20, cy + 160, 40, 56);
+    // Trunk
+    const trunk = tCtx.createLinearGradient(212, 0, 268, 0);
+    trunk.addColorStop(0, "#2b160c"); trunk.addColorStop(0.5, "#6b3e26"); trunk.addColorStop(1, "#241108");
+    tCtx.fillStyle = trunk; tCtx.fillRect(216, 405, 48, 52);
 
-    const cos = Math.cos(angle), sin = Math.sin(angle);
-    const now = performance.now() * 0.004;
-    const all = [...basePoints, ...namePoints].map(p => {
-      const rx = p.x * cos - p.z * sin, rz = p.x * sin + p.z * cos, scale = 420 / (420 + rz);
-      return { ...p, sx: cx + rx * scale, sy: cy + p.y * scale, rz, scale };
-    }).sort((a, b) => b.rz - a.rz);
+    // Layered realistic evergreen boughs
+    const tiers = [
+      { topY: 96, botY: 210, halfW: 92, fill: ["#1f6f43", "#0d3b22"] },
+      { topY: 168, botY: 286, halfW: 126, fill: ["#1b633c", "#0a331d"] },
+      { topY: 238, botY: 358, halfW: 158, fill: ["#165734", "#082917"] },
+      { topY: 306, botY: 422, halfW: 186, fill: ["#124a2c", "#062112"] }
+    ];
+    for (const tier of tiers) {
+      const grad = tCtx.createLinearGradient(240, tier.topY, 240, tier.botY);
+      grad.addColorStop(0, tier.fill[0]); grad.addColorStop(1, tier.fill[1]);
+      tCtx.fillStyle = grad;
+      tCtx.beginPath();
+      tCtx.moveTo(240, tier.topY);
+      tCtx.quadraticCurveTo(240 - tier.halfW * 0.65, (tier.topY + tier.botY) * 0.58, 240 - tier.halfW, tier.botY);
+      tCtx.quadraticCurveTo(240, tier.botY - 18, 240 + tier.halfW, tier.botY);
+      tCtx.quadraticCurveTo(240 + tier.halfW * 0.65, (tier.topY + tier.botY) * 0.58, 240, tier.topY);
+      tCtx.closePath();
+      tCtx.fill();
+    }
 
-    projectedNames = [];
-    for (const p of all) {
-      if (p.type === 'pine') {
-        tCtx.fillStyle = p.color;
-        tCtx.beginPath(); tCtx.ellipse(p.sx, p.sy, p.size * p.scale * 1.45, p.size * p.scale * 0.72, 0, 0, Math.PI * 2); tCtx.fill();
-      } else if (p.type === 'light') {
-        tCtx.globalAlpha = 0.55 + 0.45 * Math.sin(now + p.phase);
-        tCtx.fillStyle = p.color; tCtx.beginPath(); tCtx.arc(p.sx, p.sy, 2.7 * p.scale, 0, Math.PI * 2); tCtx.fill(); tCtx.globalAlpha = 1;
-      } else if (p.type === 'bauble') {
-        const r = 6 * p.scale;
-        const g = tCtx.createRadialGradient(p.sx - r * 0.35, p.sy - r * 0.35, 1, p.sx, p.sy, r);
-        g.addColorStop(0, '#fff'); g.addColorStop(0.35, p.color); g.addColorStop(1, '#111827');
-        tCtx.fillStyle = g; tCtx.beginPath(); tCtx.arc(p.sx, p.sy, r, 0, Math.PI * 2); tCtx.fill();
-      } else if (p.type === 'name') {
-        tCtx.font = `700 ${Math.round(12 * p.scale)}px "Segoe UI", sans-serif`;
-        const tw = tCtx.measureText(p.person.name).width;
-        const pw = tw + 16, ph = 22 * p.scale;
-        const rx = p.sx - pw / 2, ry = p.sy - ph / 2;
-        tCtx.fillStyle = 'rgba(10, 20, 18, 0.85)';
-        tCtx.strokeStyle = 'rgba(234, 179, 8, 0.9)';
-        tCtx.beginPath(); tCtx.roundRect(rx, ry, pw, ph, 10); tCtx.fill(); tCtx.stroke();
-        tCtx.fillStyle = '#fef08a'; tCtx.textAlign = 'center'; tCtx.textBaseline = 'middle';
-        tCtx.fillText(p.person.name, p.sx, p.sy + 0.5);
-        projectedNames.push({ person: p.person, x: rx, y: ry, w: pw, h: ph });
+    // Gold garland ribbons
+    tCtx.strokeStyle = "rgba(250, 204, 21, 0.72)";
+    tCtx.lineWidth = 3;
+    for (let i = 0; i < 3; i++) {
+      const y = 195 + i * 74;
+      tCtx.beginPath();
+      tCtx.moveTo(240 - (88 + i * 32), y);
+      tCtx.quadraticCurveTo(240, y + 36, 240 + (88 + i * 32), y - 8);
+      tCtx.stroke();
+    }
+
+    // Twinkling fairy lights
+    for (let i = 0; i < 34; i++) {
+      const frac = i / 33;
+      const y = 128 + frac * 276;
+      const spread = 24 + frac * 145;
+      const x = 240 + Math.sin(i * 2.4) * spread * 0.85;
+      const alpha = 0.35 + 0.65 * Math.abs(Math.sin(t + i));
+      tCtx.fillStyle = i % 3 === 0 ? `rgba(254,240,138,${alpha})` : i % 3 === 1 ? `rgba(248,113,113,${alpha})` : `rgba(125,211,252,${alpha})`;
+      tCtx.beginPath(); tCtx.arc(x, y, 3.2, 0, Math.PI * 2); tCtx.fill();
+    }
+
+    // Baubles + Name Ribbon Tags
+    hitBoxes = [];
+    slots.forEach(([sx, sy], idx) => {
+      const sway = Math.sin(t * 0.9 + idx) * 2;
+      const x = sx + sway, y = sy;
+      const col = ornamentColors[idx % ornamentColors.length];
+      const grad = tCtx.createRadialGradient(x - 3, y - 3, 1, x, y, 10);
+      grad.addColorStop(0, "#ffffff"); grad.addColorStop(0.35, col); grad.addColorStop(1, "#111827");
+      tCtx.fillStyle = grad;
+      tCtx.beginPath(); tCtx.arc(x, y, 9.5, 0, Math.PI * 2); tCtx.fill();
+
+      const person = attendees[idx];
+      if (person) {
+        tCtx.font = "700 11.5px 'Segoe UI', sans-serif";
+        const tw = tCtx.measureText(person.name).width;
+        const pw = tw + 14, ph = 20;
+        const rx = x - pw / 2, ry = y + 10;
+        tCtx.fillStyle = "rgba(8, 16, 14, 0.92)";
+        tCtx.strokeStyle = "#facc15";
+        tCtx.beginPath(); tCtx.roundRect(rx, ry, pw, ph, 7); tCtx.fill(); tCtx.stroke();
+        tCtx.fillStyle = "#fef08a"; tCtx.textAlign = "center"; tCtx.textBaseline = "middle";
+        tCtx.fillText(person.name, x, ry + ph / 2);
+        hitBoxes.push({ person, x: rx, y: ry, w: pw, h: ph });
       }
-    }
+    });
 
-    tCtx.save(); tCtx.translate(cx, cy - 172); tCtx.fillStyle = '#fde047'; tCtx.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const r = i % 2 === 0 ? 21 : 9, a = (i * Math.PI) / 5 - Math.PI / 2;
-      i === 0 ? tCtx.moveTo(Math.cos(a)*r, Math.sin(a)*r) : tCtx.lineTo(Math.cos(a)*r, Math.sin(a)*r);
-    }
-    tCtx.closePath(); tCtx.fill(); tCtx.restore();
-
-    angle += 0.008;
-    requestAnimationFrame(drawTree);
+    drawStar(240, 74, 5, 24, 11);
+    requestAnimationFrame(renderTree);
   })();
 
-  treeCanvas.addEventListener('click', e => {
+  treeCanvas.addEventListener("click", (e) => {
     const rect = treeCanvas.getBoundingClientRect();
     const x = (e.clientX - rect.left) * (treeCanvas.width / rect.width);
     const y = (e.clientY - rect.top) * (treeCanvas.height / rect.height);
-    const hit = projectedNames.find(n => x >= n.x && x <= n.x + n.w && y >= n.y && y <= n.y + n.h);
+    const hit = hitBoxes.find(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
     if (!hit) return;
-    const msg = encodeURIComponent(`Merry Christmas ${hit.person.name}! Warm wishes from Never Again Wihogora NTSS at Nyanza TSS.`);
-    const phone = (hit.person.phone || '').replace(/\D/g, '');
-    const url = phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const msg = encodeURIComponent(`Merry Christmas ${hit.person.name}! From Never Again Wihogora NTSS at Nyanza TSS.`);
+    const phone = (hit.person.phone || "").replace(/\D/g, "");
+    window.open(phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank", "noopener,noreferrer");
   });
 
-  window.openAdmin = () => { renderAdminList(); document.getElementById('adminModal').classList.add('open'); };
-  window.closeAdmin = () => { document.getElementById('adminModal').classList.remove('open'); };
-  window.addAttendee = async () => {
-    const rawName = document.getElementById('adminName').value.trim();
-    const firstName = rawName.split(/\s+/)[0];
-    const phone = document.getElementById('adminPhone').value.trim();
-    if (!firstName) return;
-    await push(attendeesRef, { name: firstName, phone, addedAt: Date.now() });
-    document.getElementById('adminName').value = '';
-    document.getElementById('adminPhone').value = '';
-  };
-  window.removeAttendee = async (id) => {
-    await remove(ref(db, `attendees/${id}`));
-  };
-  function renderAdminList() {
-    const list = document.getElementById('attendeeList');
-    list.innerHTML = attendees.length
-      ? attendees.map(a => `<div class="attendee-row"><span><strong>${a.name}</strong> ${a.phone ? '• ' + a.phone : ''}</span><button class="btn-sm" onclick="removeAttendee('${a.id}')">Remove</button></div>`).join('')
-      : '<div style="color:var(--muted); font-size:0.88rem;">No names in Firebase yet.</div>';
-  }
-
-  const flyerCanvas = document.getElementById('flyerCanvas');
-  const fCtx = flyerCanvas.getContext('2d');
-  let uploadedImg = null, flyerCounter = 0;
-  const FLYER_STYLES = [
-    { bg: ['#072619', '#03120c'], accent: '#eab308', wish: 'May peace, joy, and unity shine in your home this Christmas!' },
-    { bg: ['#2b0a12', '#120306'], accent: '#fde047', wish: 'Wishing you a heartfelt Merry Christmas filled with lasting hope.' },
-    { bg: ['#0d183b', '#05091a'], accent: '#38bdf8', wish: 'Season’s Greetings from Never Again Wihogora NTSS at Nyanza TSS.' }
-  ];
-
+  // Flyer Studio
+  const flyerCanvas = document.getElementById("flyerCanvas");
+  const fCtx = flyerCanvas.getContext("2d");
+  let uploadedImg = null, flyerCount = 0;
   function renderGallery() {
-    const track = document.getElementById('galleryTrack');
+    const track = document.getElementById("galleryTrack");
     if (!galleryItems.length) {
-      track.innerHTML = '<div style="color:var(--muted); font-size:0.9rem;">Upload a photo in Flyer Studio to start the live sliding gallery.</div>';
+      track.innerHTML = "<div style='color:var(--muted)'>No flyers synced yet.</div>";
       return;
     }
-    track.innerHTML = [...galleryItems, ...galleryItems].map(item => `
-      <div class="slide-item"><img src="${item.img}" alt="${item.label}" /><div class="slide-label">${item.label}</div></div>
-    `).join('');
+    track.innerHTML = [...galleryItems, ...galleryItems].map(item => `<div class="slide-item"><img src="${item.img}" alt="${item.label}" /><div class="slide-label">${item.label}</div></div>`).join("");
   }
-
-  document.getElementById('flyerUpload').addEventListener('change', e => {
-    const file = e.target.files[0]; if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => { const img = new Image(); img.onload = () => { uploadedImg = img; renderFlyer(false); }; img.src = ev.target.result; };
-    reader.readAsDataURL(file);
+  document.getElementById("flyerUpload").addEventListener("change", (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => { const img = new Image(); img.onload = () => { uploadedImg = img; renderFlyer(false); }; img.src = ev.target.result; };
+    r.readAsDataURL(f);
   });
-
-  function renderFlyer(saveToFirebase = false) {
-    const st = FLYER_STYLES[flyerCounter++ % FLYER_STYLES.length];
-    const name = (document.getElementById('flyerName').value || 'Friend').trim().split(' ')[0];
-    const g = fCtx.createLinearGradient(0, 0, 0, 750);
-    g.addColorStop(0, st.bg[0]); g.addColorStop(1, st.bg[1]);
+  function renderFlyer(save) {
+    const palettes = [["#072619", "#03120c", "#eab308"], ["#2b0a12", "#120306", "#fde047"], ["#0d183b", "#05091a", "#38bdf8"]];
+    const [c1, c2, acc] = palettes[flyerCount++ % palettes.length];
+    const name = (document.getElementById("flyerName").value || "Friend").trim().split(/\s+/)[0];
+    const g = fCtx.createLinearGradient(0, 0, 0, 750); g.addColorStop(0, c1); g.addColorStop(1, c2);
     fCtx.fillStyle = g; fCtx.fillRect(0, 0, 600, 750);
-    fCtx.strokeStyle = st.accent; fCtx.lineWidth = 4; fCtx.strokeRect(20, 20, 560, 710);
-    fCtx.fillStyle = st.accent; fCtx.font = 'bold 20px "Segoe UI", sans-serif'; fCtx.textAlign = 'center';
-    fCtx.fillText('NEVER AGAIN WIHOGORA NTSS • NYANZA TSS', 300, 68);
-    fCtx.fillStyle = '#fff'; fCtx.font = 'bold 46px "Segoe UI", sans-serif'; fCtx.fillText('Merry Christmas', 300, 128);
-
+    fCtx.strokeStyle = acc; fCtx.lineWidth = 4; fCtx.strokeRect(20, 20, 560, 710);
+    fCtx.fillStyle = acc; fCtx.font = "bold 20px 'Segoe UI', sans-serif"; fCtx.textAlign = "center";
+    fCtx.fillText("NEVER AGAIN WIHOGORA NTSS • NYANZA TSS", 300, 68);
+    fCtx.fillStyle = "#fff"; fCtx.font = "bold 46px 'Segoe UI', sans-serif"; fCtx.fillText("Merry Christmas", 300, 128);
     fCtx.save(); fCtx.beginPath(); fCtx.roundRect(75, 160, 450, 380, 22); fCtx.clip();
     if (uploadedImg) {
-      const scale = Math.max(450 / uploadedImg.width, 380 / uploadedImg.height);
-      const iw = uploadedImg.width * scale, ih = uploadedImg.height * scale;
-      fCtx.drawImage(uploadedImg, 300 - iw / 2, 350 - ih / 2, iw, ih);
+      const sc = Math.max(450 / uploadedImg.width, 380 / uploadedImg.height);
+      fCtx.drawImage(uploadedImg, 300 - (uploadedImg.width * sc) / 2, 350 - (uploadedImg.height * sc) / 2, uploadedImg.width * sc, uploadedImg.height * sc);
     } else {
-      fCtx.fillStyle = 'rgba(255,255,255,0.08)'; fCtx.fillRect(75, 160, 450, 380);
-      fCtx.fillStyle = '#cbd5e1'; fCtx.font = '22px "Segoe UI", sans-serif'; fCtx.fillText('Upload your photo to preview', 300, 355);
+      fCtx.fillStyle = "rgba(255,255,255,0.08)"; fCtx.fillRect(75, 160, 450, 380);
     }
     fCtx.restore();
-
-    fCtx.fillStyle = st.accent; fCtx.font = 'bold 28px "Segoe UI", sans-serif'; fCtx.fillText(`Warm wishes from ${name}`, 300, 595);
-    fCtx.fillStyle = '#e2e8f0'; fCtx.font = '18px "Segoe UI", sans-serif'; fCtx.fillText(st.wish, 300, 645);
-
-    if (saveToFirebase) {
-      const compressed = flyerCanvas.toDataURL('image/jpeg', 0.65);
-      push(galleryRef, { label: `${name} • Nyanza TSS`, img: compressed, createdAt: Date.now() });
+    fCtx.fillStyle = acc; fCtx.font = "bold 28px 'Segoe UI', sans-serif"; fCtx.fillText(`Warm wishes from ${name}`, 300, 595);
+    fCtx.fillStyle = "#e2e8f0"; fCtx.font = "18px 'Segoe UI', sans-serif"; fCtx.fillText("Peace, unity & hope this holiday season.", 300, 645);
+    if (save && galleryRef) {
+      push(galleryRef, { label: `${name} • Nyanza TSS`, img: flyerCanvas.toDataURL("image/jpeg", 0.65), createdAt: Date.now() }).catch(() => {});
     }
   }
   window.generateFlyer = () => renderFlyer(true);
-  window.downloadFlyer = () => {
-    const a = document.createElement('a'); a.download = 'wihogora_christmas_flyer.png'; a.href = flyerCanvas.toDataURL('image/png'); a.click();
-  };
+  window.downloadFlyer = () => { const a = document.createElement("a"); a.download = "wihogora_christmas_flyer.png"; a.href = flyerCanvas.toDataURL("image/png"); a.click(); };
   renderFlyer(false);
 
-  window.sendChat = () => {
-    const input = document.getElementById('chatInput');
+  // Real AI Chat (with endpoint config + admin secret `gwerogrt`)
+  window.sendChat = async () => {
+    const input = document.getElementById("chatInput");
     const text = input.value.trim();
     if (!text) return;
-    const box = document.getElementById('chatMessages');
-    box.innerHTML += `<div class="msg user">${text}</div>`;
-    input.value = '';
+    const box = document.getElementById("chatMessages");
+    box.innerHTML += `<div class="msg user">${text.replace(/</g, "&lt;")}</div>`;
+    input.value = "";
+    box.scrollTop = box.scrollHeight;
 
-    if (text.toLowerCase() === 'gwerogrt') {
-      box.innerHTML += `<div class="msg bot">Admin code verified. Opening the Live Firebase Admin Portal...</div>`;
-      box.scrollTop = box.scrollHeight;
-      setTimeout(window.openAdmin, 300);
+    if (text.toLowerCase() === "gwerogrt") {
+      box.innerHTML += `<div class="msg bot">Opening Admin Portal...</div>`;
+      setTimeout(window.openAdmin, 250);
       return;
     }
 
-    const q = text.toLowerCase();
-    let reply = "Merry Christmas! Never Again Wihogora NTSS at Nyanza TSS promotes peace, unity, and youth leadership.";
-    if (q.includes('nyanza') || q.includes('where')) {
-      reply = "We are at Nyanza Technical Secondary School (Nyanza TSS) • JQW8+5V8, RN1.";
-    } else if (q.includes('flyer') || q.includes('photo')) {
-      reply = "Open Flyer Studio in the top bar, upload a photo, enter your first name, and click Generate & Sync to Gallery.";
-    } else if (q.includes('tree') || q.includes('whatsapp')) {
-      reply = "Click any name orbiting the 3D Christmas tree on Home to open a WhatsApp Merry Christmas greeting.";
+    const endpoint = localStorage.getItem(AI_URL_KEY);
+    if (!endpoint) {
+      box.innerHTML += `<div class="msg bot">No AI backend URL is configured yet. Click <strong>AI Endpoint</strong> at the top of this chat to connect your Cloud Function / API proxy so I can answer open-ended questions directly.</div>`;
+      box.scrollTop = box.scrollHeight;
+      return;
     }
-    box.innerHTML += `<div class="msg bot">${reply}</div>`;
+
+    const pending = document.createElement("div");
+    pending.className = "msg bot";
+    pending.textContent = "Thinking...";
+    box.appendChild(pending);
+    box.scrollTop = box.scrollHeight;
+
+    chatHistory.push({ role: "user", content: text });
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, history: chatHistory.slice(-8) })
+      });
+      const data = await res.json();
+      const reply = data.reply || data.text || "No response returned by AI endpoint.";
+      pending.textContent = reply;
+      chatHistory.push({ role: "assistant", content: reply });
+    } catch (err) {
+      pending.textContent = `Could not reach AI endpoint (${err.message}). Check CORS and your proxy URL.`;
+    }
     box.scrollTop = box.scrollHeight;
   };
 </script>
