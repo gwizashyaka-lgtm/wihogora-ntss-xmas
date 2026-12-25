@@ -1,0 +1,7 @@
+{
+  "name": "wihogora-ntss-xmas",
+  "private": true,
+  "scripts": {
+    "deploy": "firebase deploy --only hosting:wihogora"
+  }
+}

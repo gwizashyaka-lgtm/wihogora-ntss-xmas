@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wihogora | Come Curious. Leave Connected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Plus Jakarta Sans", -apple-system, sans-serif; }
+    body { min-height: 100dvh; background: radial-gradient(circle at 50% 15%, #163342 0%, #0b1626 60%, #060d17 100%); color: #fff; padding: 24px 16px 64px; display: flex; justify-content: center; }
+    .shell { width: 100%; max-width: 480px; }
+    .card { background: rgba(16, 33, 52, 0.72); border: 1px solid rgba(255,255,255,0.22); border-radius: 24px; padding: 22px; margin-bottom: 16px; }
+    h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .sub { font-size: 13px; color: rgba(255,255,255,0.78); margin-bottom: 16px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    select, input, textarea { width: 100%; background: rgba(6,13,23,0.72); border: 1px solid rgba(255,255,255,0.25); color: #fff; border-radius: 12px; padding: 11px 13px; font-size: 14px; margin-bottom: 10px; }
+    select { width: auto; margin-bottom: 0; padding: 7px 10px; font-size: 12px; }
+    button { width: 100%; border: 0; border-radius: 14px; padding: 13px; font-weight: 800; font-size: 14px; cursor: pointer; background: linear-gradient(135deg, #72efdd, #d174d2); color: #060d17; }
+    .person { background: rgba(6,13,23,0.65); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 12px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pill { display: inline-block; padding: 6px 10px; border-radius: 9px; text-decoration: none; color: #fff; font-size: 12px; font-weight: 700; background: #128c7e; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <strong id="brandTitle">Wihogora</strong>
+        <select id="langSel">
+          <option value="en">EN</option>
+          <option value="kn">KN</option>
+          <option value="fr">FR</option>
+        </select>
+      </div>
+      <h1 id="heading">Join &amp; Connect</h1>
+      <p class="sub" id="subheading">Checked-in attendees for Wihogora.</p>
+
+      <form id="regForm">
+        <input id="nameInput" type="text" placeholder="Full Name" required />
+        <input id="phoneInput" type="tel" placeholder="Phone / WhatsApp (e.g. 0788123456)" required />
+        <input id="schoolInput" type="text" placeholder="School / Club" required />
+        <textarea id="outfitInput" rows="2" placeholder="Jersey / Outfit (optional)"></textarea>
+        <button type="submit" id="saveBtn">Save &amp; Continue</button>
+      </form>
+    </div>
+
+    <div id="adminPanel" class="card hidden">
+      <h2>Admin Export</h2>
+      <p class="sub" id="adminCount">0 attendees</p>
+      <button type="button" id="pdfBtn">Download Contacts PDF</button>
+    </div>
+
+    <div class="card">
+      <h2>Attendees</h2>
+      <div id="list"></div>
+    </div>
+  </div>
+
+  <script>
+    const USERS_KEY = "wihogora_users_v1";
+    const i18n = {
+      en: { h: "Join & Connect", s: "Checked-in attendees for Wihogora.", b: "Save & Continue", greet: "Hi, I met you at Wihogora!" },
+      kn: { h: "Injira & Uhure", s: "Abitabiriye igikorwa cya Wihogora.", b: "Bika & Komeza", greet: "Muraho, twahuriye kuri Wihogora!" },
+      fr: { h: "Rejoindre & Connecter", s: "Participants enregistrés pour Wihogora.", b: "Enregistrer", greet: "Bonjour, on s'est vus à Wihogora !" }
+    };
+    let lang = "en";
+
+    const getUsers = () => JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+    const saveUsers = (u) => localStorage.setItem(USERS_KEY, JSON.stringify(u));
+    const normPhone = (p) => {
+      const d = p.replace(/\D/g, "");
+      if (d.startsWith("250")) return d;
+      if (d.startsWith("0") && d.length === 10) return "250" + d.slice(1);
+      return d;
+    };
+
+    function render() {
+      const users = getUsers();
+      document.getElementById("adminCount").textContent = `${users.length} attendees`;
+      const list = document.getElementById("list");
+      list.innerHTML = users.length ? "" : "<p class='sub'>No attendees yet.</p>";
+      users.forEach((u) => {
+        const div = document.createElement("div");
+        div.className = "person";
+        div.innerHTML = `<div><strong>${u.name}</strong><div class="sub" style="margin:0">${u.school}${u.outfit ? " • " + u.outfit : ""}</div></div>
+          <a class="pill" target="_blank" rel="noopener" href="https://wa.me/${u.phone}?text=${encodeURIComponent(i18n[lang].greet)}">WhatsApp</a>`;
+        list.appendChild(div);
+      });
+    }
+
+    document.getElementById("nameInput").addEventListener("input", (e) => {
+      if (e.target.value.trim().toLowerCase() === "gwerogrt") {
+        document.getElementById("adminPanel").classList.remove("hidden");
+        e.target.value = "";
+      }
+    });
+
+    document.getElementById("regForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("nameInput").value.trim();
+      const phone = normPhone(document.getElementById("phoneInput").value.trim());
+      const school = document.getElementById("schoolInput").value.trim();
+      const outfit = document.getElementById("outfitInput").value.trim();
+      if (!name || phone.length < 9 || !school) return;
+      const users = getUsers().filter((x) => x.phone !== phone);
+      users.unshift({ name, phone, school, outfit });
+      saveUsers(users);
+      e.target.reset();
+      render();
+    });
+
+    document.getElementById("pdfBtn").addEventListener("click", () => {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFontSize(16);
+      doc.text("Wihogora Attendees", 14, 20);
+      doc.setFontSize(11);
+      let y = 32;
+      getUsers().forEach((u, i) => {
+        doc.text(`${i + 1}. ${u.name} | +${u.phone} | ${u.school}`, 14, y);
+        y += 8;
+      });
+      doc.save("wihogora-contacts.pdf");
+    });
+
+    document.getElementById("langSel").addEventListener("change", (e) => {
+      lang = e.target.value;
+      document.getElementById("heading").textContent = i18n[lang].h;
+      document.getElementById("subheading").textContent = i18n[lang].s;
+      document.getElementById("saveBtn").textContent = i18n[lang].b;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
